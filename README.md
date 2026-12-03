@@ -71,12 +71,16 @@ To install Prometheus and enable scraping the endpoints , execute `./hack/promet
 
 ## Building the admission controller
 
-To build the admission controller, ensure it exists in your go path (we recommend you clone it to `$GOPATH/src/github.com/k8snetworkplumbingwg/net-attach-def-admission-controller`).
-
-While in that directory, simple run:
+To build the container image, run:
 
 ```
 make
+```
+
+To build just the `bin/webhook` binary:
+
+```
+./hack/build.sh
 ```
 
 For full installation and troubleshooting steps please see [Installation guide](docs/installation.md).
