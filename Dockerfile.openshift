@@ -1,10 +1,9 @@
 # This dockerfile is specific to building Multus admission controller for OpenShift
-FROM registry.ci.openshift.org/ocp/builder:rhel-9-golang-1.26-openshift-5.0 AS builder
+FROM registry.ci.openshift.org/ocp/builder:rhel-9-golang-1.26-openshift-5.1 AS builder
 
 # Add everything
 ENV PKG_NAME=github.com/k8snetworkplumbingwg/net-attach-def-admission-controller
 ENV PKG_PATH=/go/src/$PKG_NAME
-ENV GO111MODULE=off
 RUN mkdir -p $PKG_PATH
 
 COPY . $PKG_PATH/
@@ -14,7 +13,7 @@ RUN ./hack/build.sh
 
 WORKDIR /
 
-FROM registry.ci.openshift.org/ocp/5.0:base-rhel9
+FROM registry.ci.openshift.org/ocp/5.1:base-rhel9
 COPY --from=builder /go/src/github.com/k8snetworkplumbingwg/net-attach-def-admission-controller/bin/webhook /usr/bin/
 
 LABEL io.k8s.display-name="Container Networking Plugins" \
