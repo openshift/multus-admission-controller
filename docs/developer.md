@@ -2,20 +2,33 @@
 
 ## Building the admission controller
 
-For now, simply run:
+To build the container image:
 
 ```
 make
 ```
 
-More information to come.
+To build just the `bin/webhook` binary:
+
+```
+./hack/build.sh
+```
+
+## Running the tests
+
+```
+make test
+```
+
+`./hack/test.sh` runs the same suite with coverage enabled and writes the profile to `coverage.out`.
 
 ## Vendored packages
 
-We version the vendored packages (which are managed with glide) for scenarios where building cannot download glide packages during build procedures.
+Dependencies are managed with Go modules, and the `vendor/` directory is checked in so that builds which cannot reach the network.
 
-When updating vendored package, please keep in mind -- one current work-around is to remove the duplicate inclusion of the `glog` package with:
+After changing a dependency in `go.mod`, refresh the vendored tree and commit the result alongside it:
 
 ```
-rm -Rf vendor/github.com/intel/multus-cni/vendor/github.com/golang/glog/
+go mod tidy
+go mod vendor
 ```
