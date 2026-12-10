@@ -4,7 +4,13 @@ FROM registry.ci.openshift.org/ocp/builder:rhel-9-golang-1.26-openshift-5.0 AS b
 # Add everything
 ENV PKG_NAME=github.com/k8snetworkplumbingwg/net-attach-def-admission-controller
 ENV PKG_PATH=/go/src/$PKG_NAME
-ENV GO111MODULE=off
+# Must stay on (module mode). In GOPATH mode the go directive in go.mod is not
+# read, so the toolchain falls back to assuming Go 1.16 and bakes the legacy
+# value into every GODEBUG introduced since -- including tlsmlkem=0, which
+# disables the X25519MLKEM768 post-quantum key exchange, along with
+# tls10server=1, tlsrsakex=1 and tlssha1=1. See OCPBUGS-85053.
+# Verify with: go version -m bin/webhook | grep DefaultGODEBUG
+ENV GO111MODULE=on
 RUN mkdir -p $PKG_PATH
 
 COPY . $PKG_PATH/
