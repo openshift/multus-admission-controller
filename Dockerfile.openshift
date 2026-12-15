@@ -4,7 +4,6 @@ FROM registry.ci.openshift.org/ocp/builder:rhel-9-golang-1.26-openshift-5.0 AS b
 # Add everything
 ENV PKG_NAME=github.com/k8snetworkplumbingwg/net-attach-def-admission-controller
 ENV PKG_PATH=/go/src/$PKG_NAME
-ENV GO111MODULE=off
 RUN mkdir -p $PKG_PATH
 
 COPY . $PKG_PATH/
